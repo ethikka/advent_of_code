@@ -1,5 +1,5 @@
 # specify compiler
-GXX=clang++-18 
+GXX=clang++ 
 YEAR=2020
 CFLAGS = -O3 -Wfatal-errors -std=c++23 -Wvla-cxx-extension
 ADDITIONAL_FILES=$(addprefix ./$(YEAR)/,$(subst :, ,$(ADD)))

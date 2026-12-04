@@ -1,20 +1,18 @@
 #include <sstream>
 #include "../common/lib.h"
 
-bool match(std::string& subcode, std::string barcode)
+bool match(std::string& subcode, std::string& barcode)
 {
-    int const s = subcode.size();
-    int i(0);
-    for (auto a : barcode) {
-        auto& b = subcode[i];
+    int s = subcode.size(), i(0);
+    for (char a : barcode) {
+        char& b = subcode[(i++)%s];
         if (b == '?') b = a;
-        i = (i + 1) % s;
         if (a != '?' && a != b) return false;
     }
     return true;
 }
 
-int smallest_repeat(std::string const& barcode)
+int smallest_repeat(std::string& barcode)
 {
     for (int size = 1; size <= barcode.size(); ++size) 
         if (std::string subcode = barcode.substr(0, size); match(subcode, barcode)) 
@@ -23,13 +21,12 @@ int smallest_repeat(std::string const& barcode)
 }
 
 std::pair<std::uintmax_t,std::uintmax_t> solve() {
-  std::pair<std::uintmax_t,std::uintmax_t> res;
-  std::string line, lline;
+  std::uintmax_t res(0);
+  std::string line, longline;
 
   while (std::getline(std::cin, line)) {
-    lline += line;
-    res.first += smallest_repeat(line);
+    longline += line;
+    res += smallest_repeat(line);
   } 
-  res.second = smallest_repeat(lline);
-  return res;
+  return { res, smallest_repeat(longline) };
 }
